@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidVocab - English & Telugu Dictionary</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="logo-dot">V</span>
+        <div>
+          <h1>VidVocab</h1>
+          <p class="subtitle">Simple English &amp; Telugu (తెలుగు)</p>
+        </div>
+      </div>
+      <span id="dictCountBadge" class="count-pill">0 saved</span>
+    </div>
+
+    <form id="searchForm" class="search-bar">
+      <input
+        id="manualWordInput"
+        type="text"
+        placeholder="Look up any English word..."
+        autocomplete="off"
+      />
+      <button type="submit" id="lookupBtn">Search</button>
+    </form>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="live">Live Video</button>
+      <button class="tab" data-tab="dictionary">My Dictionary</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <!-- LIVE VIDEO TAB -->
+    <section id="tab-live" class="tab-panel active">
+      <div class="toolbar">
+        <button id="speechToggleBtn" class="btn-outline" title="Listen to video audio when there are no subtitles">
+          🎙️ Listen to Video: OFF
+        </button>
+        <button id="clearRecentBtn" class="btn-ghost">Clear Feed</button>
+      </div>
+      <div id="speechStatusBar" class="speech-status" style="display:none;">
+        <span class="pulse-dot"></span>
+        <span id="speechTranscriptPreview">Listening to video audio...</span>
+      </div>
+      <p class="hint">
+        Play any video — works <strong>with or without subtitles</strong>! If a video has no captions at all, click <strong>Listen to Video</strong> above to transcribe spoken audio live. Double-click any word on a page to look it up.
+      </p>
+      <div id="liveList" class="card-list"></div>
+    </section>
+
+    <!-- MY DICTIONARY TAB -->
+    <section id="tab-dictionary" class="tab-panel">
+      <div class="toolbar">
+        <input
+          id="dictFilterInput"
+          type="text"
+          class="filter-input"
+          placeholder="Filter saved words..."
+        />
+        <button id="exportCsvBtn" class="btn-outline" title="Download as CSV">CSV</button>
+        <button id="exportJsonBtn" class="btn-outline" title="Download as JSON">JSON</button>
+      </div>
+      <div id="dictList" class="card-list"></div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="setting-group">
+        <label class="toggle-row">
+          <div>
+            <strong>Auto-detect video words</strong>
+            <span>Listen to video transcripts &amp; captions automatically</span>
+          </div>
+          <input type="checkbox" id="optAutoDetect" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Auto Speech Listen (No subtitles)</strong>
+            <span>Use microphone speech-to-text if video has no caption track</span>
+          </div>
+          <input type="checkbox" id="optAutoSpeech" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Show floating side popup</strong>
+            <span>Display a popup card on the right side of the video</span>
+          </div>
+          <input type="checkbox" id="optSidePopup" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <strong>Auto-save to Dictionary</strong>
+            <span>Automatically store detected words for future reference</span>
+          </div>
+          <input type="checkbox" id="optAutoSave" />
+        </label>
+
+        <div class="select-row">
+          <div>
+            <strong>Minimum word length</strong>
+            <span>Ignore short words below this length</span>
+          </div>
+          <select id="optMinLength">
+            <option value="4">4+ letters</option>
+            <option value="5">5+ letters</option>
+            <option value="6">6+ letters</option>
+            <option value="7">7+ letters</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="known-section">
+        <h3>Known Words (Ignored)</h3>
+        <p class="hint">Words you marked as "Known" won't pop up again. Click × to restore.</p>
+        <div id="knownList" class="chip-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../data/common-words.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
